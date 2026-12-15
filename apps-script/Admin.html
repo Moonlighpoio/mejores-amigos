@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><base target="_top"><style>
+:root{font-family:system-ui,sans-serif;background:#f7f3e8;color:#192d25;line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}header{background:#14372b;color:#fffaf0;padding:clamp(1.5rem,6vw,4rem);border-radius:6px;border-bottom:5px solid #bd795a}h1{font:normal clamp(2.5rem,8vw,5rem)/1 Georgia,serif;margin:.35em 0}h2{font:normal 2rem Georgia,serif;margin:0 0 .5rem}header p{max-width:35ch;margin-bottom:0}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}section{max-width:42rem;margin:1.5rem auto;padding:clamp(1rem,4vw,2rem);background:#fffcf4;border:1px solid #d3cdbf;border-radius:6px}label{display:block;font-weight:650;margin:.75rem 0 .2rem}input{width:100%;padding:.65rem;border:1px solid #6b756c;border-radius:4px;background:white;color:inherit;font:inherit}button{cursor:pointer;margin:.75rem .5rem .25rem 0;border:1px solid #14372b;border-radius:4px;padding:.6rem .85rem;background:#14372b;color:white;font:inherit;font-weight:650}button.secondary{background:transparent;color:#14372b}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #9b4c2e;outline-offset:3px}[role=status]:empty{display:none}[role=status]{padding:.65rem;margin-top:1rem;background:#e8eee3}[data-error=true]{color:#751e24;background:#f9e8e3!important}details summary{cursor:pointer;font-weight:650}ul{padding:0;list-style:none}li{padding:.75rem 0;border-bottom:1px solid #d3cdbf;overflow-wrap:anywhere}small{display:block}footer{text-align:center;color:#405348;font-size:.92rem}
+header{position:relative;overflow:hidden;padding:0;display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}.intro{padding:clamp(1.3rem,5vw,3rem);position:relative;z-index:1}.photo{position:relative;min-height:14rem;display:grid;place-content:center;text-align:center;background:#1d4537;color:#fffaf0;padding:1.2rem;border-left:1px solid #6c8776}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo strong{font:normal 1.5rem Georgia,serif}.photo small{max-width:16rem;margin:.35rem auto 0}.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}.facts span{border:1px solid #9cb2a3;padding:.25rem .6rem;border-radius:4px;font-size:.9rem}.section-note{color:#405348;margin:.25rem 0 .8rem}.ideas{margin:1.5rem 0;padding:0;border:0;min-width:0}.ideas>legend{font:normal 1.55rem Georgia,serif}.idea{margin:.85rem 0;padding:0 .9rem .85rem;border:1px solid #d3cdbf;border-radius:4px}.hint{margin:.2rem 0;color:#405348}.search{color:#23533f;display:inline-block;text-decoration:underline;margin:.5rem 0}button:focus-visible,a:focus-visible{outline-offset:3px}@media(max-width:640px){header{grid-template-columns:1fr}.photo{border-left:0;border-top:1px solid #6c8776;min-height:11rem}}
+</style></head><body><main>
+<section><details open><summary>Administrar sorteo</summary><form id="login"><label for="key">Clave de administración</label><input id="key" type="password" maxlength="256" required><button>Entrar</button></form>
+<div id="amsg" role="status" aria-live="polite"></div><div id="panel" hidden>
+<p id="counts"></p><ul id="people"></ul>
+<button type="button" id="draw">Cerrar y guardar el sorteo</button>
+<button type="button" id="send" hidden>Enviar correos pendientes</button>
+<button type="button" id="out" class="secondary">Cerrar sesión</button></div></details></section>
+<footer>Los datos se usan solo para el sorteo. Tu amigo secreto verá tus ideas de regalo, no tu correo.</footer>
+</main><script>
+const el=(id)=>document.getElementById(id);
+let key='', state=null, busy=false;
+function show(place,message,error=false){el(place).textContent=message;el(place).dataset.error=error;}
+function run(method,args,place,done){
+  if(typeof google==='undefined'){show(place,'Vista previa: aquí no se guardan datos ni se envían correos.');return;}if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);show(place,'Un momento…');
+  const finish=()=>{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);};
+  google.script.run.withSuccessHandler(v=>{finish();show(place,'');done(v);}).withFailureHandler(e=>{finish();show(place,e.message||'No se pudo completar.',true);})[method](...args);
+}
+el('login').onsubmit=(e)=>{e.preventDefault();const attempt=el('key').value;run('adminList',[attempt],'amsg',v=>{key=attempt;e.target.reset();el('login').hidden=true;render(v);});};
+function render(v){
+  state=v;el('panel').hidden=false;el('draw').hidden=v.drawn;el('send').hidden=!v.drawn||!v.people.some(p=>p.mail==='Pendiente');
+  el('counts').textContent=v.people.length+' inscritos · '+v.approved+' aprobados'+(v.drawn?' · '+v.sent+' envíos aceptados':'');
+  el('people').replaceChildren(...v.people.map(p=>{
+    const li=document.createElement('li'),n=document.createElement('strong'),d=document.createElement('small');
+    n.textContent=p.name;d.textContent=p.email+' · '+(p.approved?'Aprobado':'Pendiente')+(p.mail?' · '+p.mail:'');li.append(n,d);
+    if(!v.drawn){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=p.approved?'Quitar aprobación':'Aprobar';b.onclick=()=>run('approve',[key,p.email,!p.approved],'amsg',render);li.append(b);}
+    return li;
+  }));
+}
+el('draw').onclick=()=>{if(state.approved<3){show('amsg','Aprueba al menos a tres personas para sortear.',true);return;}if(confirm('¿Cerrar el sorteo para '+state.approved+' aprobados? Las inscripciones pendientes quedan fuera. No se enviarán correos todavía.'))run('draw',[key],'amsg',v=>{render(v);show('amsg','Sorteo guardado. El envío todavía no ha comenzado.');});};
+el('send').onclick=()=>{if(confirm('¿Enviar a cada participante pendiente solo el nombre de su amigo secreto?'))run('sendResults',[key],'amsg',v=>{render(v);const review=v.people.some(p=>p.mail==='Revisar envío');const pending=v.people.some(p=>p.mail==='Pendiente');show('amsg',review?'Hay un envío que requiere revisión. Revisa antes de reenviar.':pending?'El envío quedó parcial. Revisa tu cuota antes de continuar.':'Servicio de correo finalizado. Revisa la recepción en bandeja.');});};
+el('out').onclick=()=>{key='';state=null;el('panel').hidden=true;el('people').replaceChildren();el('counts').textContent='';el('login').hidden=false;show('amsg','');};
+</script></body></html>
