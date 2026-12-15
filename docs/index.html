@@ -1,6 +1,65 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Amigo secreto familiar · Demo</title><style>
-:root{font-family:system-ui,sans-serif;background:#f7f3e8;color:#192d25;line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}header{background:#14372b;color:#fffaf0;padding:clamp(1.5rem,6vw,4rem);border-radius:6px;border-bottom:5px solid #bd795a}h1{font:normal clamp(2.5rem,8vw,5rem)/1 Georgia,serif;margin:.35em 0}h2{font:normal 2rem Georgia,serif;margin:0 0 .5rem}header p{max-width:35ch;margin-bottom:0}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}section{max-width:42rem;margin:1.5rem auto;padding:clamp(1rem,4vw,2rem);background:#fffcf4;border:1px solid #d3cdbf;border-radius:6px}label{display:block;font-weight:650;margin:.75rem 0 .2rem}input{width:100%;padding:.65rem;border:1px solid #6b756c;border-radius:4px;background:white;color:inherit;font:inherit}button{cursor:pointer;margin:.75rem .5rem .25rem 0;border:1px solid #14372b;border-radius:4px;padding:.6rem .85rem;background:#14372b;color:white;font:inherit;font-weight:650}button.secondary{background:transparent;color:#14372b}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #9b4c2e;outline-offset:3px}[role=status]:empty{display:none}[role=status]{padding:.65rem;margin-top:1rem;background:#e8eee3}[data-error=true]{color:#751e24;background:#f9e8e3!important}details summary{cursor:pointer;font-weight:650}ul{padding:0;list-style:none}li{padding:.75rem 0;border-bottom:1px solid #d3cdbf;overflow-wrap:anywhere}small{display:block}footer{text-align:center;color:#405348;font-size:.92rem}
-header{position:relative;overflow:hidden;padding:0;display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}.intro{padding:clamp(1.3rem,5vw,3rem);position:relative;z-index:1}.photo{position:relative;min-height:14rem;display:grid;place-content:center;text-align:center;background:#1d4537;color:#fffaf0;padding:1.2rem;border-left:1px solid #6c8776}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo strong{font:normal 1.5rem Georgia,serif}.photo small{max-width:16rem;margin:.35rem auto 0}.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}.facts span{border:1px solid #9cb2a3;padding:.25rem .6rem;border-radius:4px;font-size:.9rem}.section-note{color:#405348;margin:.25rem 0 .8rem}.ideas{margin:1.5rem 0;padding:0;border:0;min-width:0}.ideas>legend{font:normal 1.55rem Georgia,serif}.idea{margin:.85rem 0;padding:0 .9rem .85rem;border:1px solid #d3cdbf;border-radius:4px}.hint{margin:.2rem 0;color:#405348}.search{color:#23533f;display:inline-block;text-decoration:underline;margin:.5rem 0}button:focus-visible,a:focus-visible{outline-offset:3px}@media(max-width:640px){header{grid-template-columns:1fr}.photo{border-left:0;border-top:1px solid #6c8776;min-height:11rem}}
-</style></head><body><main>
-<p><strong>Demo con datos ficticios.</strong> Recorre el formulario y abre los ejemplos. Esta página no registra participantes ni envía correos.</p><header><div class="intro"><div class="eyebrow">Demo · Navidad en familia</div><h1>Amigo secreto</h1><p><strong>Queridísima familia:</strong> hicimos esta página para sortear nuestro amigo secreto. Inscríbanse, déjennos tres ideas de regalo y les llegará por correo el nombre de la persona que les tocó.</p><div class="facts"><span>25 de diciembre de 2026</span><span>$25.000 CLP por regalo</span></div><p>Ubicación por confirmar, probablemente en Padre Hurtado.</p></div><div class="photo"><img id="familyphoto" hidden alt="Foto de nuestra familia"><div id="photoPlaceholder"><strong>Foto de nuestra familia</strong><small>Espacio reservado para la foto familiar.</small></div></div></header>
-<section><h2>Inscripción de ejemplo</h2><label for="campo0">Nombre y apellido</label><input id="campo0" readonly value="Alba Prueba"><label for="campo1">Correo electrónico</label><input id="campo1" readonly value="alba@example.com"><label for="campo2">Código de invitación</label><input id="campo2" readonly value=""><label for="campo3">Idea 1</label><input id="campo3" readonly value="Libro de misterio"><label for="campo4">Enlace opcional</label><input id="campo4" readonly value=""><label for="campo5">Idea 2</label><input id="campo5" readonly value="Tazón de cerámica"><label for="campo6">Enlace opcional</label><input id="campo6" readonly value=""><label for="campo7">Idea 3</label><input id="campo7" readonly value="Bufanda verde"><label for="campo8">Enlace opcional</label><input id="campo8" readonly value=""></section><section><details><summary>Ver panel del administrador</summary><img src="03-Panel.png" alt="Ver panel del administrador con datos ficticios" style="max-width:100%;height:auto"></details></section><section><details><summary>Ver correo individual simulado</summary><img src="04-Correo.png" alt="Ver correo individual simulado con datos ficticios" style="max-width:100%;height:auto"></details></section></main></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Amigo secreto familiar · Demo</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#faf4e6;color:#143e34;font:16px/1.55 system-ui,sans-serif}
+main {max-width:1120px;margin:auto;padding:0 24px 64px}
+main>p {text-align:center;font-size:14px;margin:18px auto}
+main>p strong {color:#9b3029}
+header {display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:36px;padding:64px 7%;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#fff7df;background:radial-gradient(ellipse at 80% 45%,#29624e,transparent 53%),#083c32;box-shadow:0 12px 30px #4934191c}
+header:before {content:"";position:absolute;inset:11px;border:1px solid #dfbb7366;border-radius:16px;pointer-events:none}
+.garland {position:absolute;top:0;left:0;width:100%;height:60px;z-index:-1}
+.eyebrow {font-size:12px;font-weight:bold;letter-spacing:.22em;text-transform:uppercase;color:#f6cd87}
+h1,h2 {font:normal clamp(62px,8vw,98px)/.9 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+h1 em {display:block;color:#ffda92}
+.intro p {margin:20px 0;max-width:45ch}
+.intro p:last-child {font-size:14px;margin-bottom:0;color:#f7e5bf}
+.facts {display:flex;gap:12px 24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #e9c78166;font-weight:600;font-size:14px}
+.facts span:before {content:'✦';margin-right:7px;color:#ffca6e}
+.photo {background:#fff9ea;padding:13px 13px 18px;transform:rotate(4deg);border-radius:4px;box-shadow:0 12px 24px #001c2380;color:#723129;text-align:center;width:100%;max-width:335px;justify-self:center}
+.photo:before {content:'';position:absolute;top:-14px;left:34%;width:32%;height:32px;background:repeating-linear-gradient(45deg,#bf3e36 0 9px,#e17c60 9px 12px);transform:rotate(-9deg);opacity:.92}
+.photo svg {display:block;width:100%;margin-bottom:14px}
+.photo strong {font:italic 24px Georgia,serif}
+.photo small {display:block;font-size:12px;color:#736451}
+section {max-width:810px;background:#fffdf7;border:1px solid #e5d9c1;border-radius:18px;padding:26px 5%;margin:18px auto}
+section:first-of-type {margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+h2 {grid-column:1/-1;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:4px 0 18px}
+h2:before {content:'✦';color:#b73730;font-size:.8em;margin-right:12px}
+label {font-size:14px;font-weight:650;margin-top:9px}
+input {font:inherit;width:100%;min-width:0;padding:11px 14px;border:1px solid #ded4bd;background:#fbf7ee;color:#24483c;border-radius:9px}
+.field {display:grid;gap:5px;min-width:0}
+.field:nth-child(4) {grid-column:1/-1;border-bottom:1px dashed #d9c8aa;padding-bottom:24px;margin-bottom:9px}
+summary {cursor:pointer;font-weight:650}
+summary::marker {color:#ad382e}
+details img {display:block;margin:20px auto 0}
+@media(max-width:760px){
+ main {padding:0 12px 36px}
+ main>p {font-size:12px;padding:0 10px}
+ header {grid-template-columns:1fr;padding:60px 28px 42px}
+ .photo {max-width:260px}
+ .garland {width:180%;left:-36%}
+ section:first-of-type {grid-template-columns:1fr;margin-top:24px}
+ .facts {gap:6px;flex-direction:column}
+}
+</style>
+</head><body><main>
+<p><strong>Demo con datos ficticios.</strong> Esta página no registra participantes ni envía correos.</p><header><svg class="garland" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none">
+<defs><g id="strand"><path d="M0 0 Q125 56 250 0" fill="none" stroke="#b89956" stroke-width="2"/>
+<g fill="#ffdd87" style="filter:drop-shadow(0 0 6px #ffbd42)"><ellipse cx="25" cy="16" rx="4" ry="7"/><ellipse cx="75" cy="30" rx="4" ry="7"/><ellipse cx="125" cy="34" rx="4" ry="7"/><ellipse cx="175" cy="30" rx="4" ry="7"/><ellipse cx="225" cy="16" rx="4" ry="7"/></g></g></defs>
+<use href="#strand"/><use href="#strand" x="250"/><use href="#strand" x="500"/><use href="#strand" x="750"/></svg><div class="intro"><div class="eyebrow">Navidad en familia</div><h1>Amigo <em>secreto</em></h1><p><strong>Queridísima familia:</strong> hicimos esta página para sortear nuestro amigo secreto. Inscríbanse, déjennos tres ideas de regalo y les llegará por correo el nombre de la persona que les tocó.</p><div class="facts"><span>25 de diciembre de 2026</span><span>$25.000 CLP por regalo</span></div><p>Ubicación por confirmar, probablemente en Padre Hurtado.</p></div><div class="photo"><img id="familyphoto" hidden alt="Foto de nuestra familia"><div id="photoPlaceholder"><svg viewBox="0 0 300 300" aria-hidden="true">
+<defs>
+<pattern id="snow" width="57" height="63" patternUnits="userSpaceOnUse"><circle cx="12" cy="19" r="2" fill="#fff9dd"/><circle cx="44" cy="45" r="1.5" fill="#fff"/></pattern>
+<g id="gift"><rect y="3" width="60" height="45" fill="currentColor"/><path d="M0 12H60M30 0V48" stroke="#ffda84" stroke-width="8"/><path d="M30 4Q0 -20 11 -21Q24 -21 30 4Q39 -26 50 -18Q59 -7 30 4" fill="none" stroke="#ffda84" stroke-width="5"/></g>
+</defs>
+<rect width="300" height="300" fill="#8e2631"/><rect width="300" height="300" fill="url(#snow)"/>
+<path fill="#fff1d6" d="M0 249Q56 226 159 248T300 222V300H0Z"/>
+<path stroke="#60352c" stroke-width="17" d="M150 207V260"/>
+<path fill="#0b453a" d="M150 104L44 224Q155 257 256 224Z"/>
+<path fill="#17634d" d="M150 75L66 174Q150 209 234 174Z"/>
+<path fill="#308064" d="M150 38L91 128Q150 149 209 128Z"/>
+<path fill="#ffce68" d="M150 18L157 35L176 36L161 49L166 67L150 56L133 67L139 49L124 36L143 35Z"/>
+<path d="M119 89Q157 123 188 98M96 142Q145 182 210 150M73 194Q149 235 230 191" stroke="#ffda84" stroke-width="3" fill="none"/>
+<g fill="#ff7051"><circle cx="153" cy="111" r="8"/><circle cx="114" cy="159" r="9"/><circle cx="186" cy="187" r="9"/><circle cx="135" cy="219" r="7"/></g>
+<g fill="#ffe1a1"><circle cx="168" cy="147" r="6"/><circle cx="125" cy="190" r="6"/><circle cx="219" cy="204" r="6"/></g>
+<use href="#gift" x="45" y="224" color="#d24132"/><use href="#gift" x="187" y="217" color="#ac2936"/><use href="#gift" transform="translate(151 249) scale(.7)" color="#33876e"/>
+</svg><strong>Foto de nuestra familia</strong><small>Espacio reservado para la foto familiar.</small></div></div></header>
+<section><h2>Inscripción de ejemplo</h2><div class="field"><label for="campo0">Nombre y apellido</label><input id="campo0" readonly value="Alba Prueba"></div><div class="field"><label for="campo1">Correo electrónico</label><input id="campo1" readonly value="alba@example.com"></div><div class="field"><label for="campo2">Código de invitación</label><input id="campo2" readonly value=""></div><div class="field"><label for="campo3">Idea 1</label><input id="campo3" readonly value="Libro de misterio"></div><div class="field"><label for="campo4">Enlace opcional</label><input id="campo4" readonly value=""></div><div class="field"><label for="campo5">Idea 2</label><input id="campo5" readonly value="Tazón de cerámica"></div><div class="field"><label for="campo6">Enlace opcional</label><input id="campo6" readonly value=""></div><div class="field"><label for="campo7">Idea 3</label><input id="campo7" readonly value="Bufanda verde"></div><div class="field"><label for="campo8">Enlace opcional</label><input id="campo8" readonly value=""></div></section><section><details><summary>Ver panel del administrador</summary><img src="03-Panel.png" alt="Ver panel del administrador con datos ficticios" style="max-width:100%;height:auto"></details></section><section><details><summary>Ver correo individual simulado</summary><img src="04-Correo.png" alt="Ver correo individual simulado con datos ficticios" style="max-width:100%;height:auto"></details></section></main></body></html>
