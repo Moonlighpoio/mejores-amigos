@@ -1,5 +1,16 @@
 const HEAD_ = ['Nombre','Correo','Aprobación','Recibe','Correo enviado','Preferencias'];
-function doGet() {
+function isOwner_() {
+  const email = Session.getActiveUser().getEmail();
+  return Boolean(email) && email === DriveApp.getFileById(config_().id).getOwner().getEmail();
+}
+function openInvitation(invite) {
+  if (!secureEq_(invite,config_().invite)) throw new Error('Revisa el código familiar.');
+  return familyPhoto(invite);
+}
+function doGet(event) {
+  if (event && event.parameter && event.parameter.admin === '1' && isOwner_()) {
+    return HtmlService.createHtmlOutputFromFile('Admin').setTitle('Administrar sorteo');
+  }
   return HtmlService.createHtmlOutputFromFile('Index').setTitle('Amigo secreto familiar').addMetaTag('viewport','width=device-width, initial-scale=1');
 }
 function config_() {
@@ -27,6 +38,7 @@ function secureEq_(a,b) {
   return d===0;
 }
 function admin_(key) {
+  if (!isOwner_()) throw new Error('Acceso restringido al propietario.');
   const c=config_();
   if(!secureEq_(key,c.admin)) throw new Error('Clave de administración incorrecta.');
   return c;
