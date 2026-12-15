@@ -6,7 +6,7 @@ header{position:relative;overflow:hidden;padding:0;display:grid;grid-template-co
 <div id="amsg" role="status" aria-live="polite"></div><div id="panel" hidden>
 <p id="counts"></p><ul id="people"></ul>
 <button type="button" id="draw">Cerrar y guardar el sorteo</button>
-<button type="button" id="send" hidden>Enviar correos pendientes</button>
+<button type="button" id="send" hidden>Aprobar envío de resultados</button>
 <button type="button" id="out" class="secondary">Cerrar sesión</button></div></details></section>
 <footer>Los datos se usan solo para el sorteo. Tu amigo secreto verá tus ideas de regalo, no tu correo.</footer>
 </main><script>
@@ -21,15 +21,30 @@ function run(method,args,place,done){
 el('login').onsubmit=(e)=>{e.preventDefault();const attempt=el('key').value;run('adminList',[attempt],'amsg',v=>{key=attempt;e.target.reset();el('login').hidden=true;render(v);});};
 function render(v){
   state=v;el('panel').hidden=false;el('draw').hidden=v.drawn;el('send').hidden=!v.drawn||!v.people.some(p=>p.mail==='Pendiente');
+  el('send').textContent = v.sent ? 'Continuar con los pendientes' : 'Aprobar envío de resultados';
   el('counts').textContent=v.people.length+' inscritos · '+v.approved+' aprobados'+(v.drawn?' · '+v.sent+' envíos aceptados':'');
   el('people').replaceChildren(...v.people.map(p=>{
     const li=document.createElement('li'),n=document.createElement('strong'),d=document.createElement('small');
-    n.textContent=p.name;d.textContent=p.email+' · '+(p.approved?'Aprobado':'Pendiente')+(p.mail?' · '+p.mail:'');li.append(n,d);
+    n.textContent=p.name;d.textContent=p.email+' · '+(p.approved?'Aprobado':'Pendiente')+(p.mail?' · '+(p.mail==='Enviado'?'Aceptado por Google':p.mail):'');li.append(n,d);
     if(!v.drawn){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=p.approved?'Quitar aprobación':'Aprobar';b.onclick=()=>run('approve',[key,p.email,!p.approved],'amsg',render);li.append(b);}
     return li;
   }));
 }
-el('draw').onclick=()=>{if(state.approved<3){show('amsg','Aprueba al menos a tres personas para sortear.',true);return;}if(confirm('¿Cerrar el sorteo para '+state.approved+' aprobados? Las inscripciones pendientes quedan fuera. No se enviarán correos todavía.'))run('draw',[key],'amsg',v=>{render(v);show('amsg','Sorteo guardado. El envío todavía no ha comenzado.');});};
-el('send').onclick=()=>{if(confirm('¿Enviar a cada participante pendiente solo el nombre de su amigo secreto?'))run('sendResults',[key],'amsg',v=>{render(v);const review=v.people.some(p=>p.mail==='Revisar envío');const pending=v.people.some(p=>p.mail==='Pendiente');show('amsg',review?'Hay un envío que requiere revisión. Revisa antes de reenviar.':pending?'El envío quedó parcial. Revisa tu cuota antes de continuar.':'Servicio de correo finalizado. Revisa la recepción en bandeja.');});};
+el('draw').onclick=()=>{if(state.approved<3){show('amsg','Aprueba al menos a tres personas para sortear.',true);return;}if(confirm('¿Cerrar el sorteo para '+state.approved+' aprobados? Las inscripciones pendientes quedan fuera. No se enviarán correos todavía.'))run('draw',[key],'amsg',v=>{render(v);show('amsg','Sorteo guardado. Aprueba el envío para que cada participante reciba su resultado privado.');});};
+el('send').onclick = () => {
+  const pending = state.people.filter(person => person.approved && person.mail === 'Pendiente');
+  if (!state.drawn || !pending.length) return;
+  const question = '¿Apruebas enviar ' + pending.length + ' correos individuales? Cada participante recibirá el nombre y las ideas de regalo de quien le tocó.';
+  if (!confirm(question)) return;
+  run('sendResults', [key], 'amsg', result => {
+    render(result);
+    const review = result.people.filter(person => person.mail === 'Revisar envío').length;
+    const remaining = result.people.filter(person => person.mail === 'Pendiente').length;
+    let message = 'Google aceptó ' + result.sent + ' de ' + result.approved + ' envíos. La recepción en bandeja queda por confirmar.';
+    if (review) message += ' Por revisar: ' + review + '. Se omitirán en los reintentos.';
+    if (remaining) message += ' Pendientes: ' + remaining + '. Puedes continuar con el mismo sorteo.';
+    show('amsg', message);
+  });
+};
 el('out').onclick=()=>{key='';state=null;el('panel').hidden=true;el('people').replaceChildren();el('counts').textContent='';el('login').hidden=false;show('amsg','');};
 </script></body></html>
