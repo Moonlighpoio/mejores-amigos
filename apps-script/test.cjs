@@ -7,7 +7,18 @@ const sheet={appendRow(row){data.push(row.slice());},setFrozenRows(){},getLastRo
 };}};
 const key='long-admin-test-password',inv='family-test-invite';
 const c={SpreadsheetApp:{openById:()=>({getSheetByName:()=>sheetExists?sheet:null,insertSheet(){sheetExists=true;return sheet;}}),flush(){}},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>({SHEET_ID:'test',INVITE_CODE:inv,ADMIN_PASSWORD:key})[k]})},MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:m=>{if(failSend)throw Error('Mock transport');sent.push(m);}},Map,Math};
+let active = 'owner@example.com';
+c.Session = {getActiveUser:()=>({getEmail:()=>active})};
+c.DriveApp = {getFileById:()=>({getOwner:()=>({getEmail:()=> 'owner@example.com'})})};
 vm.createContext(c);vm.runInContext(fs.readFileSync('Code.gs','utf8'),c);
+for (active of ['', 'guest@example.com']) {
+  for (const method of ['adminList','draw','approve','sendResults']) {
+    assert.throws(()=>c[method](key),/propietario/);
+  }
+}
+active='owner@example.com';
+assert.throws(()=>c.openInvitation('invalid'));
+assert.equal(c.openInvitation(inv),'');
 const ideas=i=>[{description:'Idea exclusiva '+i+' A',link:'https://example.com/idea-'+i},{description:'Idea exclusiva '+i+' B'},{description:'Idea exclusiva '+i+' C'}];
 assert.throws(()=>c.register('Persona 0','p0@example.com',inv,[]),/tres ideas/);
 assert.throws(()=>c.register('Persona 0','p0@example.com',inv,[{description:'Una idea',link:'javascript:alert(1)'},...ideas(0).slice(1)]),/HTTPS/);
