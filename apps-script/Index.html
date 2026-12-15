@@ -1,56 +1,184 @@
-<!doctype html><html lang="es"><head><base target="_top"><style>
-:root{font-family:system-ui,sans-serif;background:#f7f3e8;color:#192d25;line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}header{background:#14372b;color:#fffaf0;padding:clamp(1.5rem,6vw,4rem);border-radius:6px;border-bottom:5px solid #bd795a}h1{font:normal clamp(2.5rem,8vw,5rem)/1 Georgia,serif;margin:.35em 0}h2{font:normal 2rem Georgia,serif;margin:0 0 .5rem}header p{max-width:35ch;margin-bottom:0}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}section{max-width:42rem;margin:1.5rem auto;padding:clamp(1rem,4vw,2rem);background:#fffcf4;border:1px solid #d3cdbf;border-radius:6px}label{display:block;font-weight:650;margin:.75rem 0 .2rem}input{width:100%;padding:.65rem;border:1px solid #6b756c;border-radius:4px;background:white;color:inherit;font:inherit}button{cursor:pointer;margin:.75rem .5rem .25rem 0;border:1px solid #14372b;border-radius:4px;padding:.6rem .85rem;background:#14372b;color:white;font:inherit;font-weight:650}button.secondary{background:transparent;color:#14372b}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #9b4c2e;outline-offset:3px}[role=status]:empty{display:none}[role=status]{padding:.65rem;margin-top:1rem;background:#e8eee3}[data-error=true]{color:#751e24;background:#f9e8e3!important}details summary{cursor:pointer;font-weight:650}ul{padding:0;list-style:none}li{padding:.75rem 0;border-bottom:1px solid #d3cdbf;overflow-wrap:anywhere}small{display:block}footer{text-align:center;color:#405348;font-size:.92rem}
-header{position:relative;overflow:hidden;padding:0;display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}.intro{padding:clamp(1.3rem,5vw,3rem);position:relative;z-index:1}.photo{position:relative;min-height:14rem;display:grid;place-content:center;text-align:center;background:#1d4537;color:#fffaf0;padding:1.2rem;border-left:1px solid #6c8776}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo strong{font:normal 1.5rem Georgia,serif}.photo small{max-width:16rem;margin:.35rem auto 0}.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}.facts span{border:1px solid #9cb2a3;padding:.25rem .6rem;border-radius:4px;font-size:.9rem}.section-note{color:#405348;margin:.25rem 0 .8rem}.ideas{margin:1.5rem 0;padding:0;border:0;min-width:0}.ideas>legend{font:normal 1.55rem Georgia,serif}.idea{margin:.85rem 0;padding:0 .9rem .85rem;border:1px solid #d3cdbf;border-radius:4px}.hint{margin:.2rem 0;color:#405348}.search{color:#23533f;display:inline-block;text-decoration:underline;margin:.5rem 0}button:focus-visible,a:focus-visible{outline-offset:3px}@media(max-width:640px){header{grid-template-columns:1fr}.photo{border-left:0;border-top:1px solid #6c8776;min-height:11rem}}
-</style></head><body><main>
-<header><div class="intro"><div class="eyebrow">Navidad en familia</div><h1>Amigo secreto</h1><p><strong>Queridísima familia:</strong> hicimos esta página para sortear nuestro amigo secreto. Inscríbanse, déjennos tres ideas de regalo y les llegará por correo el nombre de la persona que les tocó.</p><div class="facts"><span>25 de diciembre</span><span>$25.000 CLP por regalo</span></div><p>Ubicación por confirmar, probablemente en Padre Hurtado.</p></div><div class="photo"><img id="familyphoto" hidden alt="Foto de nuestra familia"><div id="photoPlaceholder"><strong>Foto de nuestra familia</strong><small>Si está disponible, podrás verla al ingresar el código familiar.</small></div></div></header>
-<section><h2>Inscríbete</h2><form id="registration">
-<label for="name">Nombre y apellido</label><input id="name" autocomplete="name" maxlength="70" minlength="2" required>
-<label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" spellcheck="false" maxlength="160" required>
-<label for="invite">Código de invitación</label><input id="invite" maxlength="100" required>
-<fieldset class="ideas"><legend>Tres ideas de regalo</legend><p class="section-note">Piensa en regalos cercanos a los $25.000. Puedes agregar un enlace de producto o foto, pero no es obligatorio.</p><div id="ideas"></div></fieldset>
-<button>Anotarme</button></form><div id="regmsg" role="status" aria-live="polite"></div></section>
-<section><details><summary>Administrar sorteo</summary><form id="login"><label for="key">Clave de administración</label><input id="key" type="password" maxlength="256" required><button>Entrar</button></form>
-<div id="amsg" role="status" aria-live="polite"></div><div id="panel" hidden>
-<p id="counts"></p><ul id="people"></ul>
-<button type="button" id="draw">Cerrar y guardar el sorteo</button>
-<button type="button" id="send" hidden>Enviar correos pendientes</button>
-<button type="button" id="out" class="secondary">Cerrar sesión</button></div></details></section>
-<footer>Los datos se usan solo para el sorteo. Tu amigo secreto verá tus ideas de regalo, no tu correo.</footer>
-</main><script>
-const el=(id)=>document.getElementById(id);
-let key='', state=null, busy=false;
-for(let i=1;i<=3;i++){
-  const box=document.createElement('div');box.className='idea';
-  box.innerHTML='<label for="idea'+i+'">Idea '+i+'</label><input id="idea'+i+'" minlength="3" maxlength="180" placeholder="Ej.: un libro de misterio en español" required><label for="link'+i+'">Enlace al producto o foto (opcional)</label><input id="link'+i+'" type="url" inputmode="url" placeholder="https://…" maxlength="450"><a class="search">Buscar imágenes de esta idea</a>';
-  const idea=box.querySelector('#idea'+i),search=box.querySelector('a');
-  search.target='_blank';search.rel='noopener noreferrer';search.hidden=true;
-  idea.addEventListener('input',()=>{const term=idea.value.trim();search.hidden=term.length<3;search.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(term);});
-  el('ideas').append(box);
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Amigo secreto familiar</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#faf4e6;color:#143e34;font:16px/1.55 system-ui,sans-serif}
+main {max-width:1120px;margin:auto;padding:0 24px 64px}
+main>p {text-align:center;font-size:14px;margin:18px auto}
+main>p strong {color:#9b3029}
+header {display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:36px;padding:64px 7%;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#fff7df;background:radial-gradient(ellipse at 80% 45%,#29624e,transparent 53%),#083c32;box-shadow:0 12px 30px #4934191c}
+header:before {content:"";position:absolute;inset:11px;border:1px solid #dfbb7366;border-radius:16px;pointer-events:none}
+.garland {position:absolute;top:0;left:0;width:100%;height:60px;z-index:-1}
+.eyebrow {font-size:12px;font-weight:bold;letter-spacing:.22em;text-transform:uppercase;color:#f6cd87}
+h1,h2 {font:normal clamp(62px,8vw,98px)/.9 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+h1 em {display:block;color:#ffda92}
+.intro p {margin:20px 0;max-width:45ch}
+.intro p:last-child {font-size:14px;margin-bottom:0;color:#f7e5bf}
+.facts {display:flex;gap:12px 24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #e9c78166;font-weight:600;font-size:14px}
+.facts span:before {content:'✦';margin-right:7px;color:#ffca6e}
+.photo {background:#fff9ea;padding:13px 13px 18px;transform:rotate(4deg);border-radius:4px;box-shadow:0 12px 24px #001c2380;color:#723129;text-align:center;width:100%;max-width:335px;justify-self:center}
+.photo:before {content:'';position:absolute;top:-14px;left:34%;width:32%;height:32px;background:repeating-linear-gradient(45deg,#bf3e36 0 9px,#e17c60 9px 12px);transform:rotate(-9deg);opacity:.92}
+.photo svg {display:block;width:100%;margin-bottom:14px}
+.photo strong {font:italic 24px Georgia,serif}
+.photo small {display:block;font-size:12px;color:#736451}
+section {max-width:810px;background:#fffdf7;border:1px solid #e5d9c1;border-radius:18px;padding:26px 5%;margin:18px auto}
+
+h2 {grid-column:1/-1;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:4px 0 18px}
+h2:before {content:'✦';color:#b73730;font-size:.8em;margin-right:12px}
+label {font-size:14px;font-weight:650;margin-top:9px}
+input {font:inherit;width:100%;min-width:0;padding:11px 14px;border:1px solid #ded4bd;background:#fbf7ee;color:#24483c;border-radius:9px}
+.field {display:grid;gap:5px;min-width:0}
+.field:nth-child(4) {grid-column:1/-1;border-bottom:1px dashed #d9c8aa;padding-bottom:24px;margin-bottom:9px}
+summary {cursor:pointer;font-weight:650}
+summary::marker {color:#ad382e}
+details img {display:block;margin:20px auto 0}
+@media(max-width:760px){
+ main {padding:0 12px 36px}
+ main>p {font-size:12px;padding:0 10px}
+ header {grid-template-columns:1fr;padding:60px 28px 42px}
+ .photo {max-width:260px}
+ .garland {width:180%;left:-36%}
+ 
+ .facts {gap:6px;flex-direction:column}
 }
-el('invite').addEventListener('change',()=>{
-  const value=el('invite').value;const img=el('familyphoto');img.removeAttribute('src');img.hidden=true;el('photoPlaceholder').hidden=false;
-  if(value.length<8 || typeof google==='undefined')return;
-  google.script.run.withSuccessHandler(url=>{if(el('invite').value===value && /^data:image\/(jpeg|png|webp);base64,/.test(url)){img.src=url;img.hidden=false;el('photoPlaceholder').hidden=true;}}).withFailureHandler(()=>{}).familyPhoto(value);
-});
-function show(place,message,error=false){el(place).textContent=message;el(place).dataset.error=error;}
-function run(method,args,place,done){
-  if(typeof google==='undefined'){show(place,'Vista previa: aquí no se guardan datos ni se envían correos.');return;}if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);show(place,'Un momento…');
-  const finish=()=>{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);};
-  google.script.run.withSuccessHandler(v=>{finish();show(place,'');done(v);}).withFailureHandler(e=>{finish();show(place,e.message||'No se pudo completar.',true);})[method](...args);
+
+[hidden]{display:none!important}
+button{font:600 16px system-ui;color:white;background:#972e32;border:none;border-radius:24px;padding:13px 22px;margin:18px 8px 0 0;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+header button{background:#ffda92;color:#143e34}
+.secondary{background:#e9e7dc;color:#143e34}
+section{max-width:660px}
+label{display:block;margin:14px 0 6px}
+#familyphoto{width:100%;height:auto}
+[role=status]{color:#942426;font-weight:600}
+input:focus-visible,button:focus-visible{outline:3px solid #c58427;outline-offset:3px}
+</style>
+</head><body><main>
+<header><svg class="garland" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none">
+<defs><g id="strand"><path d="M0 0 Q125 56 250 0" fill="none" stroke="#b89956" stroke-width="2"/>
+<g fill="#ffdd87" style="filter:drop-shadow(0 0 6px #ffbd42)"><ellipse cx="25" cy="16" rx="4" ry="7"/><ellipse cx="75" cy="30" rx="4" ry="7"/><ellipse cx="125" cy="34" rx="4" ry="7"/><ellipse cx="175" cy="30" rx="4" ry="7"/><ellipse cx="225" cy="16" rx="4" ry="7"/></g></g></defs>
+<use href="#strand"/><use href="#strand" x="250"/><use href="#strand" x="500"/><use href="#strand" x="750"/></svg><div class="intro"><div class="eyebrow">Navidad en familia</div><h1>Amigo <em>secreto</em></h1><p><strong>Queridísima familia:</strong> hicimos esta página para sortear nuestro amigo secreto. Inscríbanse, déjennos tres ideas de regalo y les llegará por correo el nombre de la persona que les tocó.</p><div class="facts"><span>25 de diciembre de 2026</span><span>$25.000 CLP por regalo</span></div><p>Ubicación por confirmar, probablemente en Padre Hurtado.</p><button id="start">Continuar a la inscripción →</button></div><div class="photo"><img id="familyphoto" hidden alt="Foto de nuestra familia"><div id="photoPlaceholder"><svg viewBox="0 0 300 300" aria-hidden="true">
+<defs>
+<pattern id="snow" width="57" height="63" patternUnits="userSpaceOnUse"><circle cx="12" cy="19" r="2" fill="#fff9dd"/><circle cx="44" cy="45" r="1.5" fill="#fff"/></pattern>
+<g id="gift"><rect y="3" width="60" height="45" fill="currentColor"/><path d="M0 12H60M30 0V48" stroke="#ffda84" stroke-width="8"/><path d="M30 4Q0 -20 11 -21Q24 -21 30 4Q39 -26 50 -18Q59 -7 30 4" fill="none" stroke="#ffda84" stroke-width="5"/></g>
+</defs>
+<rect width="300" height="300" fill="#8e2631"/><rect width="300" height="300" fill="url(#snow)"/>
+<path fill="#fff1d6" d="M0 249Q56 226 159 248T300 222V300H0Z"/>
+<path stroke="#60352c" stroke-width="17" d="M150 207V260"/>
+<path fill="#0b453a" d="M150 104L44 224Q155 257 256 224Z"/>
+<path fill="#17634d" d="M150 75L66 174Q150 209 234 174Z"/>
+<path fill="#308064" d="M150 38L91 128Q150 149 209 128Z"/>
+<path fill="#ffce68" d="M150 18L157 35L176 36L161 49L166 67L150 56L133 67L139 49L124 36L143 35Z"/>
+<path d="M119 89Q157 123 188 98M96 142Q145 182 210 150M73 194Q149 235 230 191" stroke="#ffda84" stroke-width="3" fill="none"/>
+<g fill="#ff7051"><circle cx="153" cy="111" r="8"/><circle cx="114" cy="159" r="9"/><circle cx="186" cy="187" r="9"/><circle cx="135" cy="219" r="7"/></g>
+<g fill="#ffe1a1"><circle cx="168" cy="147" r="6"/><circle cx="125" cy="190" r="6"/><circle cx="219" cy="204" r="6"/></g>
+<use href="#gift" x="45" y="224" color="#d24132"/><use href="#gift" x="187" y="217" color="#ac2936"/><use href="#gift" transform="translate(151 249) scale(.7)" color="#33876e"/>
+</svg><strong>Foto de nuestra familia</strong><small>La foto se mostrará con el código familiar.</small></div></div></header>
+<form id="registration" autocomplete="off" novalidate hidden>
+<section id="identity">
+<h2>Tus datos</h2>
+<label for="invite">Código familiar</label>
+<input id="invite" type="password" required minlength="8" maxlength="100">
+<label for="name">Nombre y apellido</label>
+<input id="name" required minlength="2" maxlength="70">
+<label for="email">Correo electrónico</label>
+<input id="email" type="email" required maxlength="160">
+<button type="button" class="secondary" id="back">Volver</button>
+<button type="submit">Continuar a mis ideas →</button>
+</section>
+<section id="ideas" hidden>
+<h2>Mis tres ideas de regalo</h2>
+<p>Piensa en regalos cercanos a los $25.000. Puedes agregar un enlace por idea.</p>
+<div id="fields"></div>
+<button type="button" class="secondary" id="edit">Volver</button>
+<button type="submit" id="finish">Confirmar inscripción</button>
+</section>
+<p id="message" role="status"></p>
+</form>
+<section id="done" hidden>
+<h2 id="result"></h2>
+<p id="notice"></p>
+<button id="home">Volver a la portada</button>
+</section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const form = el('registration');
+const cover = document.querySelector('header');
+const live = typeof google !== 'undefined' && !!google.script;
+const numbers = [1,2,3];
+let busy = false;
+for (const n of numbers) {
+  el('fields').insertAdjacentHTML('beforeend',
+    '<label for="idea'+n+'">Idea '+n+'</label><input required minlength="3" maxlength="180" id="idea'+n+'">'+
+    '<label for="link'+n+'">Enlace opcional</label><input type="url" pattern="https://.+" placeholder="https://…" maxlength="450" id="link'+n+'">');
 }
-el('registration').onsubmit=(e)=>{e.preventDefault();run('register',[el('name').value,el('email').value,el('invite').value,[1,2,3].map(i=>({description:el('idea'+i).value,link:el('link'+i).value}))],'regmsg',()=>{e.target.reset();el('ideas').querySelectorAll('a').forEach(a=>a.hidden=true);show('regmsg','¡Inscripción recibida! Quedó pendiente de aprobación.');});};
-el('login').onsubmit=(e)=>{e.preventDefault();const attempt=el('key').value;run('adminList',[attempt],'amsg',v=>{key=attempt;e.target.reset();el('login').hidden=true;render(v);});};
-function render(v){
-  state=v;el('panel').hidden=false;el('draw').hidden=v.drawn;el('send').hidden=!v.drawn||!v.people.some(p=>p.mail==='Pendiente');
-  el('counts').textContent=v.people.length+' inscritos · '+v.approved+' aprobados'+(v.drawn?' · '+v.sent+' correos enviados':'');
-  el('people').replaceChildren(...v.people.map(p=>{
-    const li=document.createElement('li'),n=document.createElement('strong'),d=document.createElement('small');
-    n.textContent=p.name;d.textContent=p.email+' · '+(p.approved?'Aprobado':'Pendiente')+(p.mail?' · '+p.mail:'');li.append(n,d);
-    if(!v.drawn){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=p.approved?'Quitar aprobación':'Aprobar';b.onclick=()=>run('approve',[key,p.email,!p.approved],'amsg',render);li.append(b);}
-    return li;
-  }));
+function step(page) {
+  cover.hidden = page !== 'cover';
+  form.hidden = !['identity','ideas'].includes(page);
+  for (const name of ['identity','ideas','done']) el(name).hidden = name !== page;
+  el('message').textContent = '';
+  window.scrollTo(0,0);
 }
-el('draw').onclick=()=>{if(state.approved<3){show('amsg','Aprueba al menos a tres personas para sortear.',true);return;}if(confirm('¿Cerrar el sorteo para '+state.approved+' aprobados? Las inscripciones pendientes quedan fuera. No se enviarán correos todavía.'))run('draw',[key],'amsg',v=>{render(v);show('amsg','Sorteo guardado. El envío todavía no ha comenzado.');});};
-el('send').onclick=()=>{if(confirm('¿Enviar a cada participante pendiente solo el nombre de su amigo secreto?'))run('sendResults',[key],'amsg',v=>{render(v);const review=v.people.some(p=>p.mail==='Revisar envío');const pending=v.people.some(p=>p.mail==='Pendiente');show('amsg',review?'Hay un envío que requiere revisión. Revisa antes de reenviar.':pending?'El envío quedó parcial. Revisa tu cuota antes de continuar.':'Envío terminado.');});};
-el('out').onclick=()=>{key='';state=null;el('panel').hidden=true;el('people').replaceChildren();el('login').hidden=false;show('amsg','');};
+function clearPhoto() {
+  cover.append(document.querySelector(".photo"));
+  el('familyphoto').hidden = true;
+  el('familyphoto').removeAttribute('src');
+  el('photoPlaceholder').hidden = false;
+}
+function reset() {
+  form.reset();
+  clearPhoto();
+  step('cover');
+}
+el('start').onclick = () => step('identity');
+el('back').onclick = el('home').onclick = reset;
+el('edit').onclick = () => { clearPhoto(); step('identity'); };
+el('invite').oninput = clearPhoto;
+function call(method, ...args) {
+  return new Promise((resolve,reject) => {
+    google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args);
+  });
+}
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (busy) return;
+  const first = !el('identity').hidden;
+  const inputs = form.querySelectorAll('section:not([hidden]) input');
+  for (const input of inputs) {
+    if (input.type !== 'password') input.value = input.value.trim();
+    input.setCustomValidity(input.required && input.value.length < input.minLength ? 'Completa este campo.' : '');
+    if (!input.reportValidity()) return;
+  }
+  busy = true;
+  const invite = el('invite').value;
+  el('message').textContent = 'Un momento…';
+  const controls = form.querySelectorAll('button,input');
+  controls.forEach(control => control.disabled = true);
+  try {
+    if (first) {
+      if (live) {
+        const photo = await call('openInvitation',invite);
+        if (photo) {
+          el('familyphoto').src = photo;
+          el('familyphoto').hidden = false;
+          el('photoPlaceholder').hidden = true;
+          el('ideas').prepend(document.querySelector('.photo'));
+        }
+      }
+      step('ideas');
+      return;
+    }
+    const ideas = numbers.map(n => ({description:el('idea'+n).value,link:el('link'+n).value}));
+    if (live) await call('register',el('name').value,el('email').value,invite,ideas);
+    el('result').textContent = live ? '¡Inscripción recibida!' : 'Prueba completada';
+    el('notice').textContent = live ? 'Tu inscripción quedó pendiente de aprobación.' : 'La demostración terminó. Los datos se descartaron.';
+    reset();
+    step('done');
+  } catch (error) {
+    el('message').textContent = error.message || 'Revisa los datos y vuelve a intentarlo.';
+  } finally {
+    busy = false;
+    controls.forEach(control => control.disabled = false);
+  }
+};
 </script></body></html>
