@@ -35,10 +35,13 @@ assert.equal(new Set(selected.map(row=>row[3])).size,30);
 assert(selected.every(row=>row[1]!==row[3]&&selected.find(x=>x[1]===row[3])[3]!==row[1]));
 assert.equal(data[31][3],'');
 assert.throws(()=>c.draw(key));assert.throws(()=>c.approve(key,'p30@example.com',true));assert.throws(()=>c.register('Persona 32','p32@example.com',inv,ideas(32)));
+assert.equal(sent.length,0);assert.throws(()=>c.sendResults('invalid'));assert.equal(sent.length,0);
 quota=5;assert.equal(c.sendResults(key).sent,5);assert.equal(sent.length,5);
 failSend=true;assert.equal(c.sendResults(key).people.filter(p=>p.mail==='Revisar envío').length,1);
 failSend=false;quota=100;assert.equal(c.sendResults(key).sent,29);assert.equal(c.sendResults(key).sent,29);
 assert.equal(new Set(sent.map(m=>m.to)).size,29);
 for(const m of sent){const target=selected.find(x=>x[1]===selected.find(x=>x[1]===m.to)[3]);assert(m.body.includes('regalo a '+target[0]+'.')); const k=target[1].match(/p(\d+)/)[1];assert(m.body.includes('Idea exclusiva '+k+' A'));assert(m.body.includes('https://example.com/idea-'+k));assert(!m.body.includes(target[1]));assert.equal((m.body.match(/Idea exclusiva/g)||[]).length,3);}
+const adminScript=fs.readFileSync('Admin.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+new vm.Script(adminScript);
 const script=fs.readFileSync('Index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];new vm.Script(script);
 console.log('OK: controles de acceso, inscripciones y duplicados, 30 asignaciones únicas, cierre, envío simulado, cuota y reanudación sin repetir.');
