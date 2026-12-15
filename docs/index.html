@@ -21,7 +21,7 @@ h1 em {display:block;color:#ffda92}
 .photo strong {font:italic 24px Georgia,serif}
 .photo small {display:block;font-size:12px;color:#736451}
 section {max-width:810px;background:#fffdf7;border:1px solid #e5d9c1;border-radius:18px;padding:26px 5%;margin:18px auto}
-section:first-of-type {margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+
 h2 {grid-column:1/-1;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:4px 0 18px}
 h2:before {content:'✦';color:#b73730;font-size:.8em;margin-right:12px}
 label {font-size:14px;font-weight:650;margin-top:9px}
@@ -37,15 +37,26 @@ details img {display:block;margin:20px auto 0}
  header {grid-template-columns:1fr;padding:60px 28px 42px}
  .photo {max-width:260px}
  .garland {width:180%;left:-36%}
- section:first-of-type {grid-template-columns:1fr;margin-top:24px}
+ 
  .facts {gap:6px;flex-direction:column}
 }
+
+[hidden]{display:none!important}
+button{font:600 16px system-ui;color:white;background:#972e32;border:none;border-radius:24px;padding:13px 22px;margin:18px 8px 0 0;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+header button{background:#ffda92;color:#143e34}
+.secondary{background:#e9e7dc;color:#143e34}
+section{max-width:660px}
+label{display:block;margin:14px 0 6px}
+#familyphoto{width:100%;height:auto}
+[role=status]{color:#942426;font-weight:600}
+input:focus-visible,button:focus-visible{outline:3px solid #c58427;outline-offset:3px}
 </style>
 </head><body><main>
-<p><strong>Demo con datos ficticios.</strong> Esta página no registra participantes ni envía correos.</p><header><svg class="garland" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none">
+<p><strong>Demo · Usa datos ficticios y el código NAVIDAD26.</strong> Esta página no registra participantes ni envía correos.</p><header><svg class="garland" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none">
 <defs><g id="strand"><path d="M0 0 Q125 56 250 0" fill="none" stroke="#b89956" stroke-width="2"/>
 <g fill="#ffdd87" style="filter:drop-shadow(0 0 6px #ffbd42)"><ellipse cx="25" cy="16" rx="4" ry="7"/><ellipse cx="75" cy="30" rx="4" ry="7"/><ellipse cx="125" cy="34" rx="4" ry="7"/><ellipse cx="175" cy="30" rx="4" ry="7"/><ellipse cx="225" cy="16" rx="4" ry="7"/></g></g></defs>
-<use href="#strand"/><use href="#strand" x="250"/><use href="#strand" x="500"/><use href="#strand" x="750"/></svg><div class="intro"><div class="eyebrow">Navidad en familia</div><h1>Amigo <em>secreto</em></h1><p><strong>Queridísima familia:</strong> hicimos esta página para sortear nuestro amigo secreto. Inscríbanse, déjennos tres ideas de regalo y les llegará por correo el nombre de la persona que les tocó.</p><div class="facts"><span>25 de diciembre de 2026</span><span>$25.000 CLP por regalo</span></div><p>Ubicación por confirmar, probablemente en Padre Hurtado.</p></div><div class="photo"><img id="familyphoto" hidden alt="Foto de nuestra familia"><div id="photoPlaceholder"><svg viewBox="0 0 300 300" aria-hidden="true">
+<use href="#strand"/><use href="#strand" x="250"/><use href="#strand" x="500"/><use href="#strand" x="750"/></svg><div class="intro"><div class="eyebrow">Navidad en familia</div><h1>Amigo <em>secreto</em></h1><p><strong>Queridísima familia:</strong> hicimos esta página para sortear nuestro amigo secreto. Inscríbanse, déjennos tres ideas de regalo y les llegará por correo el nombre de la persona que les tocó.</p><div class="facts"><span>25 de diciembre de 2026</span><span>$25.000 CLP por regalo</span></div><p>Ubicación por confirmar, probablemente en Padre Hurtado.</p><button id="start">Continuar a la inscripción →</button></div><div class="photo"><img id="familyphoto" hidden alt="Foto de nuestra familia"><div id="photoPlaceholder"><svg viewBox="0 0 300 300" aria-hidden="true">
 <defs>
 <pattern id="snow" width="57" height="63" patternUnits="userSpaceOnUse"><circle cx="12" cy="19" r="2" fill="#fff9dd"/><circle cx="44" cy="45" r="1.5" fill="#fff"/></pattern>
 <g id="gift"><rect y="3" width="60" height="45" fill="currentColor"/><path d="M0 12H60M30 0V48" stroke="#ffda84" stroke-width="8"/><path d="M30 4Q0 -20 11 -21Q24 -21 30 4Q39 -26 50 -18Q59 -7 30 4" fill="none" stroke="#ffda84" stroke-width="5"/></g>
@@ -61,5 +72,98 @@ details img {display:block;margin:20px auto 0}
 <g fill="#ff7051"><circle cx="153" cy="111" r="8"/><circle cx="114" cy="159" r="9"/><circle cx="186" cy="187" r="9"/><circle cx="135" cy="219" r="7"/></g>
 <g fill="#ffe1a1"><circle cx="168" cy="147" r="6"/><circle cx="125" cy="190" r="6"/><circle cx="219" cy="204" r="6"/></g>
 <use href="#gift" x="45" y="224" color="#d24132"/><use href="#gift" x="187" y="217" color="#ac2936"/><use href="#gift" transform="translate(151 249) scale(.7)" color="#33876e"/>
-</svg><strong>Foto de nuestra familia</strong><small>Espacio reservado para la foto familiar.</small></div></div></header>
-<section><h2>Inscripción de ejemplo</h2><div class="field"><label for="campo0">Nombre y apellido</label><input id="campo0" readonly value="Alba Prueba"></div><div class="field"><label for="campo1">Correo electrónico</label><input id="campo1" readonly value="alba@example.com"></div><div class="field"><label for="campo2">Código de invitación</label><input id="campo2" readonly value=""></div><div class="field"><label for="campo3">Idea 1</label><input id="campo3" readonly value="Libro de misterio"></div><div class="field"><label for="campo4">Enlace opcional</label><input id="campo4" readonly value=""></div><div class="field"><label for="campo5">Idea 2</label><input id="campo5" readonly value="Tazón de cerámica"></div><div class="field"><label for="campo6">Enlace opcional</label><input id="campo6" readonly value=""></div><div class="field"><label for="campo7">Idea 3</label><input id="campo7" readonly value="Bufanda verde"></div><div class="field"><label for="campo8">Enlace opcional</label><input id="campo8" readonly value=""></div></section><section><details><summary>Ver panel del administrador</summary><img src="03-Panel.png" alt="Ver panel del administrador con datos ficticios" style="max-width:100%;height:auto"></details></section><section><details><summary>Ver correo individual simulado</summary><img src="04-Correo.png" alt="Ver correo individual simulado con datos ficticios" style="max-width:100%;height:auto"></details></section></main></body></html>
+</svg><strong>Foto de nuestra familia</strong><small>La foto se mostrará con el código familiar.</small></div></div></header>
+<form id="registration" autocomplete="off" novalidate hidden>
+<section id="identity">
+<h2>Tus datos</h2>
+<label for="invite">Código familiar</label>
+<input id="invite" type="password" required minlength="8" maxlength="100">
+<label for="name">Nombre y apellido</label>
+<input id="name" required minlength="2" maxlength="70">
+<label for="email">Correo electrónico</label>
+<input id="email" type="email" required maxlength="160">
+<button type="button" class="secondary" id="back">Volver</button>
+<button type="submit">Continuar a mis ideas →</button>
+</section>
+<section id="ideas" hidden>
+<h2>Mis tres ideas de regalo</h2>
+<p>Piensa en regalos cercanos a los $25.000. Puedes agregar un enlace por idea.</p>
+<div id="fields"></div>
+<button type="button" class="secondary" id="edit">Volver</button>
+<button type="submit" id="finish">Finalizar prueba</button>
+</section>
+<p id="message" role="status"></p>
+</form>
+<section id="done" hidden>
+<h2 id="result"></h2>
+<p id="notice"></p>
+<button id="home">Volver a la portada</button>
+</section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const form = el('registration');
+const cover = document.querySelector('header');
+const live = false;
+const numbers = [1,2,3];
+let busy = false;
+for (const n of numbers) {
+  el('fields').insertAdjacentHTML('beforeend',
+    '<label for="idea'+n+'">Idea '+n+'</label><input required minlength="3" maxlength="180" id="idea'+n+'">'+
+    '<label for="link'+n+'">Enlace opcional</label><input type="url" pattern="https://.+" placeholder="https://…" maxlength="450" id="link'+n+'">');
+}
+function step(page) {
+  cover.hidden = page !== 'cover';
+  form.hidden = !['identity','ideas'].includes(page);
+  for (const name of ['identity','ideas','done']) el(name).hidden = name !== page;
+  el('message').textContent = '';
+  window.scrollTo(0,0);
+}
+function clearPhoto() {
+  cover.append(document.querySelector(".photo"));
+  el('familyphoto').hidden = true;
+  el('familyphoto').removeAttribute('src');
+  el('photoPlaceholder').hidden = false;
+}
+function reset() {
+  form.reset();
+  clearPhoto();
+  step('cover');
+}
+el('start').onclick = () => step('identity');
+el('back').onclick = el('home').onclick = reset;
+el('edit').onclick = () => { clearPhoto(); step('identity'); };
+el('invite').oninput = clearPhoto;
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (busy) return;
+  const first = !el('identity').hidden;
+  const inputs = form.querySelectorAll('section:not([hidden]) input');
+  for (const input of inputs) {
+    if (input.type !== 'password') input.value = input.value.trim();
+    input.setCustomValidity(input.required && input.value.length < input.minLength ? 'Completa este campo.' : '');
+    if (!input.reportValidity()) return;
+  }
+  busy = true;
+  const invite = el('invite').value;
+  el('message').textContent = 'Un momento…';
+  const controls = form.querySelectorAll('button,input');
+  controls.forEach(control => control.disabled = true);
+  try {
+    if (first) {
+      if (invite !== 'NAVIDAD26') throw new Error('Usa el código de prueba NAVIDAD26.');
+      step('ideas');
+      return;
+    }
+    el('result').textContent = live ? '¡Inscripción recibida!' : 'Prueba completada';
+    el('notice').textContent = live ? 'Tu inscripción quedó pendiente de aprobación.' : 'La demostración terminó. Los datos se descartaron.';
+    reset();
+    step('done');
+  } catch (error) {
+    el('message').textContent = error.message || 'Revisa los datos y vuelve a intentarlo.';
+  } finally {
+    busy = false;
+    controls.forEach(control => control.disabled = false);
+  }
+};
+</script></body></html>
